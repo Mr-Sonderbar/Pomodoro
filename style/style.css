@@ -1,0 +1,360 @@
+:root {
+	--red: #c0392b;
+	--red-hover: #a93226;
+	--red-light: #f9eae8;
+	--short: #27ae60;
+	--short-light: #e8f6ed;
+	--long: #2980b9;
+	--long-light: #e8f2fa;
+	--bg: #f5f5f0;
+	--surface: #ffffff;
+	--border: #e0ddd8;
+	--text: #1a1a1a;
+	--muted: #888;
+	--radius: 10px;
+	--shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+*, *::before, *::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	background: var(--bg);
+	color: var(--text);
+	min-height: 100vh;
+	padding: 2rem 1rem 4rem;
+}
+
+#app {
+	max-width: 560px;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+}
+
+/* Header */
+header h1 {
+	text-align: center;
+	font-size: 1.5rem;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: var(--red);
+}
+
+/* Timer card */
+#timerSection {
+	background: var(--surface);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	padding: 2rem 1.5rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1.5rem;
+}
+
+/* Mode buttons */
+#modeButtons {
+	display: flex;
+	gap: 0.5rem;
+	background: var(--bg);
+	padding: 0.3rem;
+	border-radius: 8px;
+}
+
+.mode-btn {
+	border: none;
+	background: transparent;
+	padding: 0.45rem 1rem;
+	border-radius: 6px;
+	font-size: 0.85rem;
+	font-weight: 500;
+	cursor: pointer;
+	color: var(--muted);
+	transition: background 0.15s, color 0.15s;
+}
+
+.mode-btn:hover {
+	color: var(--text);
+}
+
+.mode-btn.active {
+	background: var(--surface);
+	color: var(--red);
+	font-weight: 600;
+	box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+/* Timer display */
+#timer {
+	font-size: 5.5rem;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.02em;
+	line-height: 1;
+	color: var(--text);
+}
+
+/* Timer controls */
+.timer-controls {
+	display: flex;
+	gap: 0.75rem;
+}
+
+.timer-controls button {
+	padding: 0.7rem 2.2rem;
+	border-radius: 8px;
+	border: none;
+	font-size: 1rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background 0.15s, transform 0.1s;
+}
+
+.timer-controls button:active {
+	transform: scale(0.97);
+}
+
+#startBtn {
+	background: var(--red);
+	color: #fff;
+	min-width: 120px;
+}
+
+#startBtn:hover {
+	background: var(--red-hover);
+}
+
+#resetBtn {
+	background: transparent;
+	color: var(--muted);
+	border: 1.5px solid var(--border);
+}
+
+#resetBtn:hover {
+	border-color: #bbb;
+	color: var(--text);
+}
+
+/* Task section */
+#taskSection {
+	background: var(--surface);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	padding: 1.5rem;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+#taskSection h2 {
+	font-size: 0.95rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--muted);
+}
+
+/* Task list */
+#taskList {
+	list-style: none;
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+}
+
+#taskList li {
+	border-radius: 7px;
+	transition: background 0.1s;
+}
+
+#taskList li:hover {
+	background: var(--bg);
+}
+
+#taskList li.active {
+	background: var(--red-light);
+	border-left: 3px solid var(--red);
+	padding-left: 0.25rem;
+}
+
+#taskList li.completed .taskTitle {
+	text-decoration: line-through;
+	opacity: 0.45;
+}
+
+#taskList li.completed .taskPomos {
+	opacity: 0.4;
+}
+
+.taskItemWrapper {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	padding: 0.6rem 0.5rem;
+}
+
+.taskItemWrapper input[type="checkbox"] {
+	flex-shrink: 0;
+	width: 16px;
+	height: 16px;
+	accent-color: var(--red);
+	cursor: pointer;
+}
+
+.taskInfo {
+	flex: 1;
+	display: flex;
+	align-items: baseline;
+	gap: 0.5rem;
+	cursor: pointer;
+	min-width: 0;
+}
+
+.taskTitle {
+	font-size: 0.95rem;
+	font-weight: 500;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.taskPomos {
+	font-size: 0.78rem;
+	color: var(--muted);
+	flex-shrink: 0;
+	font-variant-numeric: tabular-nums;
+}
+
+.taskNote {
+	font-size: 0.8rem;
+	color: var(--muted);
+	margin-top: 0.15rem;
+	font-style: italic;
+}
+
+.deleteBtn {
+	flex-shrink: 0;
+	background: transparent;
+	border: none;
+	color: #ccc;
+	font-size: 1.1rem;
+	line-height: 1;
+	cursor: pointer;
+	padding: 0.1rem 0.3rem;
+	border-radius: 4px;
+	transition: color 0.15s, background 0.15s;
+	opacity: 0;
+}
+
+#taskList li:hover .deleteBtn {
+	opacity: 1;
+}
+
+.deleteBtn:hover {
+	color: var(--red);
+	background: var(--red-light);
+}
+
+/* New task form */
+#newTaskWrapper {
+	display: flex;
+	flex-direction: column;
+	gap: 0.6rem;
+	padding-top: 0.5rem;
+	border-top: 1px solid var(--border);
+}
+
+#newTaskWrapper input[type="text"],
+#newTaskWrapper input[type="number"] {
+	width: 100%;
+	padding: 0.55rem 0.75rem;
+	border: 1.5px solid var(--border);
+	border-radius: 7px;
+	font-size: 0.9rem;
+	font-family: inherit;
+	color: var(--text);
+	background: var(--surface);
+	transition: border-color 0.15s;
+	outline: none;
+}
+
+#newTaskWrapper input:focus {
+	border-color: var(--red);
+}
+
+#newTaskPomoRow {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+}
+
+#newTaskPomoRow input[type="number"] {
+	width: 60px;
+	text-align: center;
+	-moz-appearance: textfield;
+	appearance: textfield;
+}
+
+#newTaskPomoRow input[type="number"]::-webkit-inner-spin-button,
+#newTaskPomoRow input[type="number"]::-webkit-outer-spin-button {
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.pomo-btn {
+	width: 32px;
+	height: 32px;
+	border: 1.5px solid var(--border);
+	border-radius: 6px;
+	background: var(--surface);
+	font-size: 1.1rem;
+	line-height: 1;
+	cursor: pointer;
+	color: var(--muted);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: border-color 0.15s, color 0.15s;
+}
+
+.pomo-btn:hover {
+	border-color: var(--red);
+	color: var(--red);
+}
+
+#addTaskBtn {
+	width: 100%;
+	padding: 0.65rem;
+	background: var(--red);
+	color: #fff;
+	border: none;
+	border-radius: 7px;
+	font-size: 0.9rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background 0.15s;
+}
+
+#addTaskBtn:hover {
+	background: var(--red-hover);
+}
+
+/* Mode-based accent colors */
+body[data-mode="short"] #timer { color: var(--short); }
+body[data-mode="short"] #startBtn { background: var(--short); }
+body[data-mode="short"] #startBtn:hover { background: #239954; }
+body[data-mode="short"] .mode-btn.active { color: var(--short); }
+body[data-mode="short"] #taskList li.active { background: var(--short-light); border-color: var(--short); }
+
+body[data-mode="long"] #timer { color: var(--long); }
+body[data-mode="long"] #startBtn { background: var(--long); }
+body[data-mode="long"] #startBtn:hover { background: #2471a3; }
+body[data-mode="long"] .mode-btn.active { color: var(--long); }
+body[data-mode="long"] #taskList li.active { background: var(--long-light); border-color: var(--long); }

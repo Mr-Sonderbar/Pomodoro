@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Pomodoro Timer</title>
+	<link rel="stylesheet" href="style/style.css">
+</head>
+
+<body>
+	<div id="app">
+		<header>
+			<h1>Pomodoro</h1>
+		</header>
+
+		<main id="timerSection">
+			<div id="modeButtons">
+				<button id="pomoBtn" class="mode-btn active">Pomodoro</button>
+				<button id="shortBtn" class="mode-btn">Short Break</button>
+				<button id="longBtn" class="mode-btn">Long Break</button>
+			</div>
+
+			<div id="timer">25:00</div>
+
+			<div class="timer-controls">
+				<button id="startBtn">Start</button>
+				<button id="resetBtn">Reset</button>
+			</div>
+		</main>
+
+		<section id="taskSection">
+			<h2>Tasks</h2>
+			<ul id="taskList"></ul>
+
+			<div id="newTaskWrapper">
+				<input type="text" id="newTaskInput" placeholder="New task title..." />
+				<div id="newTaskPomoRow">
+					<button id="newTaskDecreasePomos" class="pomo-btn">-</button>
+					<input type="number" id="newTaskPomosInput" min="1" value="1" />
+					<button id="newTaskIncreasePomos" class="pomo-btn">+</button>
+				</div>
+				<input type="text" id="newTaskNoteInput" placeholder="Add a note (optional)..." />
+				<button id="addTaskBtn">Add Task</button>
+			</div>
+		</section>
+	</div>
+
+	<script src="src/task.js"></script>
+	<script src="src/model.js"></script>
+	<script src="src/view.js"></script>
+	<script src="src/controller.js"></script>
+	<script src="src/app.js"></script>
+</body>
+
+</html>
